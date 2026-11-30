@@ -1,6 +1,8 @@
 ## [Viewing Archived Recordings](#viewing-archived-recordings)
 There are several ways to view <code>Archived Recordings</code>. The first method is to navigate to the <i>Flight Recorder/Analyze/Archives</i> view to list <code>Archived Recordings</code> belonging to a single target. See <a href="#archive-a-recording">Archive a Recording</a>.
 
+You can also merge a <code>target's</code> <code>Archived Recordings</code> into a single <code>Recording</code> by clicking <i>Synthesize</i> in any of these views. See <a href="#combining-archived-recordings">Combining Archived Recordings</a>.
+
 ### [All-Targets Archived Recordings View](#all-targets-archived-recordings-view)
 
 The second method is to view the <i>All-Targets</i> archived recording table within the <i>Flight Recorder/Analyze/Archives</i> view on the <b>Cryostat</b> console sidebar.
