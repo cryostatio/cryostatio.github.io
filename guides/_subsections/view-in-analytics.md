@@ -1,12 +1,18 @@
 ## [View a Recording in JFR Analytics](#view-a-recording-in-jfr-analytics)
-**Cryostat** integrates [`jfr-analytics`](https://github.com/moditect/jfr-analytics)
-and enables clients to perform **SQL** queries against `Archived Recordings` to
-inspect their contents. Select the _View in Analytics ..._ menu action item from
-the **Archives** view to jump to the `Flight Recorder > Analyze > Analytics`
-view with the selected recording pre-filled.
 
-This feature enables users to analyze `Archived Recording` data with in-depth and
-highly specific queries to suit their own individual use cases and needs.
+Open an archived recording in **Flight Recorder → Analyze → Analytics** to inspect its events.
+The **Queries** tab lets you write SQL with [`jfr-analytics`](https://github.com/moditect/jfr-analytics).
+The Beta **Views** tab runs the JDK's built-in `jfr view` reports on the same recording.
+
+{% include howto_step.html
+  summary="Open an archived recording in Analytics"
+  image-name="4.3.0/archives-actions-1.png"
+  caption="In <i>Flight Recorder → Analyze → Archives</i>, open the recording's three-dot menu and
+    select <i>View in Analytics ...</i>. Cryostat fills in the <i>JVM ID</i> and <i>Filename</i>.
+    If you open <i>Analytics</i> directly, select the JVM ID first, then the filename."
+%}
+
+### [Run SQL queries](#run-sql-queries)
 
 When an `Archived Recording` is loaded for analysis, **Cryostat** retains a local
 copy of that data for some time to avoid re-loading the data from object storage
@@ -17,23 +23,11 @@ using external commercial object storage.
 <ol>
   <li>
     {% include howto_step.html
-      summary="Select <i>View in Analytics...</i>"
-      image-name="4.3.0/archives-actions-1.png"
-      caption="
-        Select <i>View in Analytics...</i> from the <code>Archived Recording's</code>
-        overflow menu.
-      "
-    %}
-  </li>
-  <li>
-    {% include howto_step.html
       summary="Choose a sample query or enter your own query"
       image-name="4.3.0/view-in-analytics-1.png"
       caption="
-        The upper text input area allows you to choose from a supplied list of example
-        queries or to write your own free-form SQL queries. The text input provides SQL
-        syntax highlighting. When you are ready to execute your query, click the
-        triangular 'Play' icon button.
+        On the <i>Queries</i> tab, click <i>Insert sample query</i> or type SQL into the upper editor.
+        Click the triangular <i>Execute query</i> button to see the result below.
       "
     %}
   </li>
@@ -53,22 +47,61 @@ using external commercial object storage.
       summary="Test the <code>'columns $TABLE_NAME'</code> sample meta-query"
       image-name="4.3.0/view-in-analytics-3.png"
       caption="
-        The second sample meta-query is 'columns $TABLE_NAME', where `$TABLE_NAME` is
-        a placeholder that you must replace with the name of a table you are interested
-        in. The query result is the list of column names on that table, or in other words
-        the Flight Recorder event attribute names that can be queried.
+        Replace <code>$TABLE_NAME</code> with an event type from the <code>tables</code> result.
+        For example, <code>columns jdk.CPULoad</code> lists the fields you can query for CPU load events.
       "
     %}
   </li>
   <li>
     {% include howto_step.html
-      summary="Test a complex sample query or write your own"
+      summary="Compare JVM and machine CPU load"
       image-name="4.3.0/view-in-analytics-4.png"
       caption="
-        Select another sample query which performs a more complex operation against
-        the recording's database view, or write your own SQL query, and execute it
-        to view the result.
+        Select the <i>CPU load statistics</i> sample and execute it. The six values are the
+        minimum, maximum, and average JVM user CPU load, followed by the same three statistics
+        for the whole machine.
       "
     %}
+  </li>
+</ol>
+
+### [Run a built-in JFR view (Beta)](#run-a-built-in-jfr-view-beta)
+
+In **Settings → Advanced**, set **Feature level** to **Beta**. Then open the archived recording
+in **Analytics** and select **Views**. See [Configure Feature Level](#configure-feature-level).
+
+<ol>
+  <li>
+    {% include howto_step.html
+      summary="Check the recording's time span"
+      image-name="4.3.0/jfr-view-recording.png"
+      caption="Leave <i>View</i> set to <code>recording</code> and click the triangular <i>Render view</i> button.
+        The <i>Recording Information</i> report shows the event count, the first and last recorded events,
+        and the elapsed time between them. Check that this interval covers the period you want to investigate."
+    %}
+  </li>
+  <li>
+    {% include howto_step.html
+      summary="Find a view for an allocation investigation"
+      image-name="4.3.0/jfr-view-select.png"
+      caption="Open the <i>View</i> menu to browse the JVM, Environment, and Application groups.
+        To find the allocation reports, type <code>allocation</code> in <i>Filter views</i> and
+        select <code>allocation-by-class</code> under <i>Application</i>."
+    %}
+  </li>
+  <li>
+    {% include howto_step.html
+      summary="Read the allocation report"
+      image-name="4.3.0/jfr-view-allocation-by-class.png"
+      caption="Click <i>Render view</i> again. The <i>Allocation Pressure</i> column shows each object type's
+        share of sampled allocation. Start with the types at the top of the table when investigating allocation
+        pressure. The report needs allocation samples from the recording."
+    %}
+    <p>
+      To adjust a table, set <i>Width</i> in characters, use <i>Cell height</i> to limit lines per cell,
+      or use <i>Truncate</i> to choose which end of a long value to shorten. Turn on <i>Verbose</i> to
+      include the query behind the view. Render again to apply the options, then use
+      <i>Copy result to clipboard</i> to copy the text.
+    </p>
   </li>
 </ol>
