@@ -63,6 +63,8 @@ common actions and workflows of interest and why they are useful.
 
 {% include_relative _subsections/configure-graphical-notifications.md %}
 
+{% include_relative _subsections/capture-and-manage-jvm-unified-logs.md %}
+
 {% include_relative _subsections/capture-a-thread-dump.md %}
 
 {% include_relative _subsections/capture-a-heap-dump.md %}
