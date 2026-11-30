@@ -72,7 +72,7 @@ The first and most basic Flight Recorder workflow is to start a `Flight Recordin
         <i>Maximum Age</i>: Use this parameter to specify the maximum number of
         <code>seconds</code>, <code>minutes</code>, or <code>hours</code> that events should be kept in the <code>Recording</code>
         before being discarded. This parameter is valid only when the To Disk
-        parameter is set to true.
+        parameter is set to true and the <code>Recording</code> duration is <i>Continuous</i>.
         By default, this parameter is set to 0, which means there is no limit set.
       </p>
       "
@@ -104,6 +104,12 @@ The first and most basic Flight Recorder workflow is to start a `Flight Recordin
         the <code>Recording</code> data will be lost. To learn how to persist the <code>Flight
         Recording</code> data, continue on to
         <a href="{{ page.url }}#archive-a-recording">Archive a Recording</a>.
+      </p>
+      <p>
+        <code>Recordings</code> started in the <code>target</code> <b>JVM</b> outside of <b>Cryostat</b>,
+        for example with <code>jcmd JFR.start</code>, may not appear in the table right away. Click the
+        <i>Sync</i> button, the icon button next to <i>Create</i> in the toolbar, to make <b>Cryostat</b>
+        check the <code>target</code> for its current <code>Recordings</code> and refresh the table.
       </p>
     {% endcapture %}
     {% include howto_step.html
