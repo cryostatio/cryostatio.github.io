@@ -320,27 +320,28 @@ The *Dashboard* is the first view you will see when you log into **Cryostat**. I
   </li>
 </ol>
 
-#### [Diagnostic Actions Card](#diagnostic-actions-card)
+#### [Dump Collection Card](#diagnostic-actions-card)
 
 <ol>
   <li>
     {% capture diagnostics-card-text %}
     <p>
-      The <i>Diagnostics</i> <code>card</code> allows you to perform non-metrics diagnostic actions against the selected <b>Target</b>. This is a <a href="#configure-feature-level"><i>Beta</i>-level feature</a>
+      The <i>Dump Collection</i> <code>card</code> allows you to capture diagnostic dumps from the selected <b>Target</b>.
     </p>
     <p>
-      The following diagnostic actions are available:
+      The following actions are available:
       <ul>
-        <li><i>Request JVM to perform Garbage Collection</i></li>
-        <li><i>Gather a JVM Thread Dump</i></li>
-        <li><i>Gather a JVM Heap Dump</i></li>
+        <li><i>Invoke Thread Dump</i>: Gather a JVM Thread Dump</li>
+        <li><i>Invoke Heap Dump</i>: Gather a JVM Heap Dump. This requires the <b>Cryostat Agent</b>.</li>
       </ul>
+      The list button beside each action opens the collected <code>Thread Dumps</code> or <code>Heap Dumps</code>.
+      To request a Garbage Collection, see <a href="#perform-garbage-collection">Perform Garbage Collection</a>.
     </p>
     {% endcapture %}
     {% include howto_step.html
-      summary="Add the <i>Diagnostics</i> <code>Card</code>"
+      summary="Add the <i>Dump Collection</i> <code>Card</code>"
       image-name="4.3.0/dashboard/diagnostics-preview.png"
-      caption="Click on the <i>Diagnostics</i> <code>card</code>. No preview is available."
+      caption="Click on the <i>Dump Collection</i> <code>card</code>. No preview is available."
       text=diagnostics-card-text
     %}
   </li>
@@ -353,7 +354,7 @@ The *Dashboard* is the first view you will see when you log into **Cryostat**. I
     {% include howto_step.html
       summary="Finish <code>Card</code> Creation"
       image-name="4.3.0/dashboard/diagnostics.png"
-      caption="The <i>Diagnostics</i> <code>card</code>."
+      caption="The <i>Dump Collection</i> <code>card</code>."
       text=diagnostics-card-created
     %}
   </li>
