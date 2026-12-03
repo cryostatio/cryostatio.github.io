@@ -83,7 +83,7 @@ This example uses the same custom trigger criteria as the preceding example.
 #### [General Syntax Rules for Custom Triggers](#general-syntax-rules-for-custom-triggers)
 Consider the following syntax guidelines for defining custom triggers:
 <ol>
-    <li>A custom trigger definition must consist of an expression that defines the overall trigger condition, a duration specifying how long the condition must be met, and the name of an event template that is used for the <b>JFR</b> <code>Recording</code>. Optionally, the trigger definition may include conditions for stopping the created recording as well as the number of times the trigger may activate.</li>
+    <li>A custom trigger definition must consist of an expression that defines the overall trigger condition, an optional duration specifying how long the condition must be met (if ommitted, the trigger will activated immediately when conditions are met), and the name of an event template that is used for the <b>JFR</b> <code>Recording</code>. Optionally, the trigger definition may include conditions for stopping the created recording as well as the number of times the trigger may activate.</li>
     <li>The entire trigger expression must follow a specific JSON format:
     <pre>    {
       "condition": "constraint1(&&/||)constraint2...constraintN" ,
@@ -112,7 +112,7 @@ Consider the following syntax guidelines for defining custom triggers:
     <li>
     The <code>duration</code> and <code>stopDuration</code> fields are expressed in terms of milliseconds,  For example, <code>30000</code> means 30 seconds, <code>300000</code> means five minutes and so on.
     </li>
-    <li><code>duration</code> and <code>stopDuration</code> are optional fields for specifying how long the <code>condition</code> and <code>stopCondition</code> respectively must be met before a recording action is taken. If stopDuration is ommitted, a recording will be started immediately upon the condition being met. Similarly, if stopDuration is omitted, the recording will be stopped immediately.
+    <li><code>duration</code> and <code>stopDuration</code> are optional fields for specifying how long the <code>condition</code> and <code>stopCondition</code> respectively must be met before a recording action is taken. If <code>duration</code> is ommitted, a recording will be started immediately upon the condition being met. Similarly, if <code>stopDuration is ommitted, the recording will be stopped immediately.
     </li>
     <li>
     Multiple custom trigger definitions can be specified together, each of which relates to a separate <b>JFR</b> <code>Recording</code>. Different custom trigger definitions must be separated by a comma <code>(,)</code> character. For example:
@@ -151,7 +151,7 @@ The following MBean Attributes are supported for use with Smart Triggers:
 - SystemCpuLoad
 - SystemLoadAverage
 - ProcessCpuLoad
-- TotalPhyiscalMemorySize
+- TotalPhysicalMemorySize
 - FreePhysicalMemorySize
 - TotalSwapSpaceSize
 
