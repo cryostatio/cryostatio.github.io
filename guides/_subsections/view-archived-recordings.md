@@ -1,6 +1,8 @@
 ## [Viewing Archived Recordings](#viewing-archived-recordings)
 There are several ways to view <code>Archived Recordings</code>. The first method is to navigate to the <i>Flight Recorder/Analyze/Archives</i> view to list <code>Archived Recordings</code> belonging to a single target. See <a href="#archive-a-recording">Archive a Recording</a>.
 
+You can also merge a <code>target's</code> <code>Archived Recordings</code> into a single <code>Recording</code> by clicking <i>Synthesize</i> in any of these views. See <a href="#combining-archived-recordings">Combining Archived Recordings</a>.
+
 ### [All-Targets Archived Recordings View](#all-targets-archived-recordings-view)
 
 The second method is to view the <i>All-Targets</i> archived recording table within the <i>Flight Recorder/Analyze/Archives</i> view on the <b>Cryostat</b> console sidebar.
@@ -22,7 +24,7 @@ The <i>All-Targets</i> view gathers all of <b>Cryostat's</b> discovered <code>ta
     {% endcapture %}
     {% include howto_step.html
         summary="Navigate to the <i>All-Targets</i> Archived Recordings view"
-        image-name="4.2.0/navigate-to-all-targets.png"
+        image-name="4.3.0/navigate-to-all-targets.png"
         caption="Click on the <i>Flight Recorder/Analyze/Archives</i> route on the sidebar, and the first tab should automatically be selected as the <i>Targets</i> Archives view."
         text=navigate-to-all-targets-include-text
     %}
@@ -33,7 +35,7 @@ The <i>All-Targets</i> view gathers all of <b>Cryostat's</b> discovered <code>ta
     {% endcapture %}
     {% include howto_step.html
         summary="Select a Source Target Application"
-        image-name="4.2.0/view-archives-recordings-1.png"
+        image-name="4.3.0/view-archives-recordings-1.png"
         caption="Clicking the <i>dropdown arrow</i> next to a <code>target</code> name will list any <code>Archived Recordings</code> originating from that source <code>target</code>."
         text=click-on-source-target-include-text
     %}
@@ -57,7 +59,7 @@ This view is used to save any lost `Archived Recordings` in case any `target` **
     {% endcapture %}
     {% include howto_step.html
         summary="Navigate to the <i>All-Archives</i> <code>Archived Recordings</code> View"
-        image-name="4.2.0/navigate-to-all-archives.png"
+        image-name="4.3.0/navigate-to-all-archives.png"
         caption="Click on the <i>Flight Recorder/Analyze/Archives</i> view on the sidebar, and select the second tab titled <i>All Archives</i>."
         text=navigate-to-all-archives-include-text
     %}
@@ -71,7 +73,7 @@ This view is used to save any lost `Archived Recordings` in case any `target` **
     {% endcapture %}
     {% include howto_step.html
         summary="Select an <i>Archives</i> directory"
-        image-name="4.2.0/view-archives-recordings-2.png"
+        image-name="4.3.0/view-archives-recordings-2.png"
         caption="Clicking the <i>dropdown</i> arrow next to a directory name will list any <code>Archived Recordings</code> within that directory in the <b>Cryostat</b> storage. Again, we can interact with any <code>Archived Recordings</code> in a similar fashion as before."
         text=click-on-directory-include-text
     %}
