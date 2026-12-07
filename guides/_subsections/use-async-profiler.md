@@ -97,5 +97,5 @@ via `jfrsync.` When [creating a *Flight Recording*](#startstop-a-recording) with
 loaded in the *Target* application, there is a form section on the *recording*
 creation modal which can be enabled and configured just like the one above.
 When used in this mode, the `async-profiler` data will be embedded in the
-captured *Flight Recorder* data stream and any [archived recordings](#arhive-a-recording)
+captured *Flight Recorder* data stream and any [archived recordings](#archive-a-recording)
 captured from it.

@@ -98,6 +98,10 @@ spec:
       ...
 ```
 
+<p>
+    <b style="color:red;">Note:</b> The use of wildcard/catch-all permissions such as <code>*:get</code> should be used sparingly and with careful consideration as these may inadvertently grant permissions to unintended users or groups.
+</p>
+
 Individual users or user groups can then be granted granular permissions within the **Cryostat** API using standard Kubernetes Roles:
 
 ```yaml
@@ -134,9 +138,7 @@ These permission checks are performed within the **Cryostat** instance's install
 ```yaml
 spec:
   authorizationOptions:
-    # users/clients only need to hold the given permission in the CR
-    # installation namespace (cryostat-rbac), not cluster-wide
-    namespacedRBACPermissions: true
+    namespacedRBACPermissions: false
 ```
 
 By default, **Cryostat** will cache SSAR decisions for 1 minute, this can be overridden by setting the <code>decisionCacheTTL</code> property to 0s, ensuring that a fresh SSAR is performed for each operation:

@@ -320,7 +320,7 @@ The *Dashboard* is the first view you will see when you log into **Cryostat**. I
   </li>
 </ol>
 
-#### [Dump Collection Card](#diagnostic-actions-card)
+#### [Dump Collection Card](#dump-collection-card)
 
 <ol>
   <li>

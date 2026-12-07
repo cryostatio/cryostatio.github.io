@@ -36,6 +36,8 @@ helm install cryostat ./charts/cryostat -n cryostat \
     {"name":"CRYOSTAT_SECURITY_RBAC_PERMISSIONS__AUTOMATEDRULES_READ_","value":"pods:get"},
     {"name":"CRYOSTAT_SECURITY_RBAC_PERMISSIONS__AUTOMATEDRULES_WRITE_","value":"pods/exec:create"},
     {"name":"CRYOSTAT_SECURITY_RBAC_PERMISSIONS__CREDENTIALS_DELETE_","value":"pods/exec:create"},
+    {"name":"CRYOSTAT_SECURITY_RBAC_PERMISSIONS__CERTIFICATES_READ_","value":"pods:get"},
+    {"name":"CRYOSTAT_SECURITY_RBAC_PERMISSIONS__CERTIFICATES_WRITE_","value":"pods/exec:create"},
     {"name":"CRYOSTAT_SECURITY_RBAC_PERMISSIONS__CREDENTIALS_READ_","value":"pods:get"},
     {"name":"CRYOSTAT_SECURITY_RBAC_PERMISSIONS__CREDENTIALS_WRITE_","value":"pods/exec:create"},
     {"name":"CRYOSTAT_SECURITY_RBAC_PERMISSIONS__DISCOVERYNODES_READ_","value":"pods:get"},
