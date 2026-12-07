@@ -106,6 +106,7 @@ Individual users or user groups can then be granted granular permissions within 
 
 ```yaml
 kind: Role
+apiVersion: rbac.authorization.k8s.io/v1
 metadata:
   name: cryostat-all-reader
   namespace: cryostat-installation-namespace
@@ -146,7 +147,7 @@ By default, **Cryostat** will cache SSAR decisions for 1 minute, this can be ove
 ```yaml
 spec:
     authorizationOptions:
-        RBACCacheOptions:
+        rbacCacheOptions
             decisionCacheTTL: 0s
 ```
 
